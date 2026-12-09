@@ -49,6 +49,5 @@ const PORTRAIT = `##############################################################
 export function ProfilePortrait() {
   return <figure className="profile-portrait">
     <pre role="img" aria-label="ASCII portrait of Zeus, supplied by Zeus">{PORTRAIT}</pre>
-    <figcaption>portrait.txt <span>100 × 46</span></figcaption>
   </figure>;
 }

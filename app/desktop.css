@@ -3,6 +3,7 @@
    when a hidden window is restored, or combine it with an exit animation. */
 .zeus-desktop .windows-layer .desktop-window{animation:none!important}
 .zeus-desktop .genie-band{contain:layout paint style}
+.settings-scroll>.settings-section:first-child{margin-top:0;padding-top:0;border-top:0}
 .zeus-desktop footer.app-status{padding:0 12px!important}.zeus-desktop .spotlight>footer{padding:11px 17px!important}.zeus-desktop .desktop-window:focus{outline:none}.zeus-desktop .fetch-art .organic-art{margin-top:0}
 .zeus-desktop:not(.theme-light) .selected small{color:#c7d5e8}
 .zeus-desktop.theme-light .selected small,.zeus-desktop.theme-light .selected em{color:#3a506d}

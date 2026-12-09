@@ -57,12 +57,10 @@ export function BootScreen({ children }: { children: ReactNode }) {
 
   return <>
     {visible && <div ref={screen} role="main" aria-label="Starting Zeus OS" className={`boot-screen${leaving ? " boot-leaving" : ""}`}>
-      <div className="boot-corner"><span>ZEUS OS</span><span>PERSONAL WORKSPACE</span></div>
       <div className="boot-center" role="status" aria-live="polite" aria-atomic="true">
         <div className="boot-mark" aria-hidden="true">z<span>.</span></div>
         <div className={`boot-progress${leaving ? " boot-ready" : ""}`} aria-hidden="true"><span/></div>
-        <p>{leaving ? "Welcome to your workspace." : "Preparing your workspace…"}</p>
-        <span className="boot-session">zeus@portfolio <span>/</span> starting session</span>
+        <p className="sr-only">{leaving ? "Workspace ready." : "Loading portfolio…"}</p>
       </div>
       <div className="boot-footer"><a href="/readme">Read portfolio instead</a><button type="button" onClick={finish}>Skip intro <span aria-hidden="true">↵</span></button></div>
     </div>}

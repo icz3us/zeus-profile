@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
-import { ArrowDownLeft, ArrowUpRight, Check, ChevronRight, Code2, Copy, Folder, Grid2X2, Info, List, Mail, Monitor, Moon, Search, Sun, Terminal, UserRound } from "lucide-react";
+import { ArrowUpRight, Check, ChevronRight, Code2, Copy, Folder, Grid2X2, Info, List, Mail, Monitor, Moon, Search, Sun, UserRound } from "lucide-react";
 import { ProfilePortrait } from "./ProfilePortrait";
 import { ProjectArtwork } from "../SelectedWork";
 import { CATEGORIES, PROJECTS } from "@/lib/portfolio";
@@ -12,16 +12,15 @@ function Github({ size = 16 }: { size?: number }) {
 }
 
 export function StatusBar({ children, right }: { children: React.ReactNode; right?: React.ReactNode }) {
-  return <footer className="app-status"><span><i/>{children}</span><span>{right}</span></footer>;
+  return <footer className="app-status"><span>{children}</span>{right && <span>{right}</span>}</footer>;
 }
 export function ProfileApp({ open }: { open: (id: AppId) => void }) {
   const [tab, setTab] = useState("overview");
   return <div className="app-layout profile-app">
-    <aside className="app-sidebar profile-sidebar"><div className="sidebar-caption">PERSONAL SYSTEM</div><nav aria-label="Profile sections">
+    <aside className="app-sidebar profile-sidebar"><nav aria-label="Profile sections">
       {[{ id: "overview", name: "Overview", icon: UserRound }, { id: "skills", name: "Skills & tools", icon: Code2 }, { id: "about", name: "About me", icon: Info }].map(item => <button key={item.id} className={tab === item.id ? "selected" : ""} onClick={() => setTab(item.id)} aria-pressed={tab === item.id}><item.icon size={15}/>{item.name}</button>)}
-    </nav><div className="sidebar-bottom"><span className="sidebar-monogram">z.</span><span>Zeus<br/><small>Personal workspace</small></span></div></aside>
+    </nav></aside>
     <div className="app-main">
-      <div className="app-toolbar"><span><UserRound size={13}/> zeus@portfolio <ChevronRight size={12}/> {tab}</span><span className="subtle">read-only</span></div>
       <div className="app-scroll profile-scroll">
         {tab === "overview" && <><div className="fetch-layout">
           <div className="fetch-art"><ProfilePortrait/></div>
@@ -38,11 +37,10 @@ export function ProfileApp({ open }: { open: (id: AppId) => void }) {
             <div className="terminal-palette" role="img" aria-label="Terminal color palette">
               {["#343735", "#b97870", "#a4b591", "#cbb98a", "#8eacb7", "#aa9bab", "#91b5ad", "#d6d9d0"].map(color => <i key={color} style={{ background: color }}/>)}</div>
           </div>
-        </div><div className="profile-intro"><h1>Hello, I’m Zeus<span>.</span></h1><p>I design and build easy-to-use websites that turn everyday tasks into simpler experiences.</p><div className="profile-actions"><button className="primary-button" onClick={() => open("projects")}><Folder size={14}/> Explore my work <ArrowUpRight size={14}/></button><button className="quiet-button" onClick={() => open("contacts")}>Get in touch <ChevronRight size={14}/></button></div></div><div className="profile-note"><span>README.md</span><p>A web developer and designer based in the Philippines. I build websites and apps with clear layouts and a distinctive visual style.</p></div></>}
+        </div><div className="profile-intro"><h1>Hello, I’m Zeus<span>.</span></h1><p>I design and build easy-to-use websites that turn everyday tasks into simpler experiences.</p><div className="profile-actions"><button className="primary-button" onClick={() => open("projects")}><Folder size={14}/> Explore my work <ArrowUpRight size={14}/></button><button className="quiet-button" onClick={() => open("contacts")}>Get in touch <ChevronRight size={14}/></button></div></div></>}
         {tab === "skills" && <><h2>Skills & tools</h2><p className="pane-description">The tools behind the work.</p><div className="skills-terminal">{CATEGORIES.map(category => <section key={category.id}><h3><span>~/</span>{category.name.toLowerCase().replaceAll(" ", "-")}</h3><p>{category.summary}</p><ul>{category.items.map((item, i) => <li key={item.name}><span>{i === category.items.length - 1 ? "└─" : "├─"}</span>{item.name}</li>)}</ul></section>)}</div></>}
         {tab === "about" && <div className="about-document"><h2>Thoughtful design.<br/>Practical solutions.</h2><h3>Hello, I’m Zeus</h3><p>A web developer and designer based in the Philippines. I build websites and apps with clear layouts and a distinctive visual style.</p><p>My projects include a scholarship portal and a resort booking website. I focus on making information easy to find and tasks easy to complete.</p><p>I’m part of the ByteDev team.</p><a className="inline-link" href="https://bytedev.tech" target="_blank" rel="noopener noreferrer">bytedev.tech <ArrowUpRight size={14}/></a><div className="document-rule"/><button className="quiet-button" onClick={() => open("contacts")}>Have a project or role in mind? <ArrowUpRight size={14}/></button></div>}
       </div>
-      <StatusBar right="UTF-8 · personal system">{tab === "skills" ? "12 tools / 4 categories" : "All systems personal"}</StatusBar>
     </div>
   </div>;
 }
@@ -65,11 +63,20 @@ export function ProjectsApp() {
   const project = projects.find(item => item.id === selected) ?? projects[0];
   const index = PROJECTS.findIndex(item => item.id === project?.id);
   return <div ref={rootRef} className="projects-app">
-    <div className="projects-body"><aside className="app-sidebar project-sidebar"><div className="sidebar-caption">WORKSPACE</div><button className={filter === "all" ? "selected" : ""} onClick={() => setFilter("all")}><Folder size={15}/> All projects <span>2</span></button><div className="sidebar-caption second-caption">DIRECTORIES</div>{PROJECTS.map((item, i) => <button key={item.id} onClick={() => { setFilter(item.id); setSelected(item.id); }} className={filter === item.id ? "selected" : ""}><span className="tree-branch">{i === 0 ? "├" : "└"}</span><Folder size={13}/>{i === 0 ? "scholarship" : "hospitality"}</button>)}<a className="sidebar-external" href="https://github.com/icz3us" target="_blank" rel="noopener noreferrer"><Github size={14}/> All repositories <ArrowUpRight size={12}/></a></aside>
+    <div className="projects-body"><aside className="app-sidebar project-sidebar"><button className={filter === "all" ? "selected" : ""} onClick={() => setFilter("all")}><Folder size={15}/> All projects</button>{PROJECTS.map((item, i) => <button key={item.id} onClick={() => { setFilter(item.id); setSelected(item.id); }} className={filter === item.id ? "selected" : ""}><span className="tree-branch">{i === 0 ? "├" : "└"}</span><Folder size={13}/>{i === 0 ? "scholarship" : "hospitality"}</button>)}<a className="sidebar-external" href="https://github.com/icz3us" target="_blank" rel="noopener noreferrer"><Github size={14}/> All repositories <ArrowUpRight size={12}/></a></aside>
     <div className="projects-workspace"><div className="projects-toolbar"><div className="breadcrumb"><Folder size={14}/><span>zeus</span><ChevronRight size={12}/><strong>projects</strong></div><div className="view-toggle"><button aria-label="List view" aria-pressed={view === "list"} onClick={() => setView("list")}><List size={15}/></button><button aria-label="Grid view" aria-pressed={view === "grid"} onClick={() => setView("grid")}><Grid2X2 size={14}/></button></div></div>
-      <div className={`project-split view-${view}`}><div className="project-browser"><label className="project-search"><Search size={14}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search projects…" aria-label="Search projects"/><kbd>/</kbd></label><div className="browser-heading"><span>NAME</span><span>{projects.length} ITEMS</span></div><div className="project-entries">{projects.map(item => <button key={item.id} className={`project-entry${project?.id === item.id ? " selected" : ""}`} onClick={() => setSelected(item.id)} aria-pressed={project?.id === item.id}><span className={`project-file file-${item.num}`}><Code2 size={20}/></span><span><strong>{item.num === "01" ? "iSCHO" : "Sea & River View"}</strong><small>{item.category.toLowerCase()}</small><em>{item.stack.join(" · ")}</em></span><ChevronRight size={13}/></button>)}</div>{projects.length === 0 && <div className="empty-state"><Search size={24}/><strong>No matching projects</strong><p>Try a project name or technology.</p><button className="quiet-button" onClick={() => { setQuery(""); setFilter("all"); }}>Clear filters</button></div>}<div className="browser-bottom">{filter === "all" ? "~/projects" : "~/projects/" + (filter === PROJECTS[0].id ? "scholarship" : "hospitality")}</div></div>
+      <div className={`project-split view-${view}`}>
+        <div className="project-browser">
+          <label className="project-search"><Search size={14}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search projects…" aria-label="Search projects"/><kbd>/</kbd></label>
+          <div className="browser-heading"><span>Name</span></div>
+          <div className="project-entries">{projects.map(item => <button key={item.id} className={`project-entry${project?.id === item.id ? " selected" : ""}`} onClick={() => setSelected(item.id)} aria-pressed={project?.id === item.id}>
+            <span className={`project-file file-${item.num}`}><Code2 size={20}/></span>
+            <span><strong>{item.num === "01" ? "iSCHO" : "Sea & River View"}</strong><small>{item.category.toLowerCase()}</small><em>{item.stack.join(" · ")}</em></span><ChevronRight size={13}/>
+          </button>)}</div>
+          {projects.length === 0 && <div className="empty-state"><Search size={24}/><strong>No matching projects</strong><p>Try a project name or technology.</p><button className="quiet-button" onClick={() => { setQuery(""); setFilter("all"); }}>Clear filters</button></div>}
+        </div>
       {project && <article className="project-detail app-scroll" key={project.id}><div className="preview-label"><span>VISUAL STUDY</span><span>{project.year}</span></div><ProjectArtwork index={index}/><div className="project-detail-copy"><h2>{project.title}</h2><span className="project-subtitle">{project.subtitle}</span><p>{project.description}</p><div className="project-tech">{project.stack.map(tech => <span key={tech}>{tech}</span>)}</div><div className="detail-actions">{project.demoUrl && <a className="primary-button" href={project.demoUrl} target="_blank" rel="noopener noreferrer">Open live site <ArrowUpRight size={13}/></a>}<a className="quiet-button" href={project.githubUrl} target="_blank" rel="noopener noreferrer"><Github size={14}/> View code <ArrowUpRight size={13}/></a></div><section className="case-section"><h3><span>01</span> The challenge</h3><p>{project.challenge}</p></section><section className="case-section"><h3><span>02</span> The solution</h3><p>{project.solution}</p></section><section className="case-section"><h3><span>03</span> Key features</h3><ul>{project.architecture.map((feature, i) => <li key={feature}><span>{i === project.architecture.length - 1 ? "└─" : "├─"}</span>{feature}</li>)}</ul></section><section className="case-section"><h3><span>04</span> Project scope</h3><ul>{project.metrics.map(scope => <li key={scope}><Check size={12}/>{scope}</li>)}</ul></section></div></article>}
-      </div></div></div><StatusBar right={project ? `${project.num} / ${project.total} · ${project.year}` : "0 results"}>{project ? project.title.toLowerCase() : "No project selected"}</StatusBar>
+      </div></div></div><StatusBar>{projects.length} {projects.length === 1 ? "project" : "projects"}</StatusBar>
   </div>;
 }
 
@@ -85,7 +92,26 @@ export function ContactsApp() {
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setFeedback(""), 4000);
   };
-  return <div className="contacts-app"><div className="contacts-body"><aside className="contact-list"><div className="sidebar-caption">CONNECTIONS <span>4</span></div>{CONTACTS.map((item, i) => <button key={item.name} className={selected === i ? "selected" : ""} aria-pressed={selected === i} onClick={() => { setSelected(i); setFeedback(""); }}><span className="contact-service-icon">{i === 0 ? <Mail size={17}/> : i === 1 ? <Github size={17}/> : <ArrowUpRight size={17}/>}</span><span><strong>{item.name}</strong><small>{i === 0 ? "Let’s talk" : item.label}</small></span><ChevronRight size={12}/></button>)}<div className="contact-list-note">Good things start with<br/>a conversation.</div></aside><div className="contact-detail app-scroll"><div className="contact-avatar">z<span>.</span></div><h2>Let’s connect.</h2><p>Have a project or role in mind?<br/>I’d love to hear from you.</p><div className="contact-endpoint"><div><span>{contact.protocol}://</span><span>{contact.name.toLowerCase()}</span></div><a href={contact.href} target={selected ? "_blank" : undefined} rel={selected ? "noopener noreferrer" : undefined}>{selected === 0 ? contact.label : contact.href.replace("https://", "")}<ArrowUpRight size={14}/></a></div><div className="contact-actions"><a className="primary-button" href={contact.href} target={selected ? "_blank" : undefined} rel={selected ? "noopener noreferrer" : undefined}>{selected === 0 ? "Write an email" : `Open ${contact.name}`}<ArrowUpRight size={14}/></a><button className="quiet-button" onClick={copy}><Copy size={13}/>{selected === 0 ? "Copy email" : "Copy link"}</button></div><p className="copy-feedback" role="status">{feedback}</p><div className="contact-terminal-note"><ArrowDownLeft size={13}/><span>No syntax required. Just say hello.</span></div></div></div><StatusBar right={contact.protocol + " · external connection"}>Ready to connect</StatusBar></div>;
+  return <div className="contacts-app">
+    <div className="contacts-body">
+      <aside className="contact-list">
+        {CONTACTS.map((item, i) => <button key={item.name} className={selected === i ? "selected" : ""} aria-pressed={selected === i} onClick={() => { setSelected(i); setFeedback(""); }}>
+          <span className="contact-service-icon">{i === 0 ? <Mail size={17}/> : i === 1 ? <Github size={17}/> : <ArrowUpRight size={17}/>}</span>
+          <span><strong>{item.name}</strong><small>{item.label}</small></span><ChevronRight size={12}/>
+        </button>)}
+      </aside>
+      <div className="contact-detail app-scroll">
+        <div className="contact-avatar">z<span>.</span></div>
+        <h2>Let’s connect.</h2><p>Have a project or role in mind?<br/>I’d love to hear from you.</p>
+        <div className="contact-endpoint"><a href={contact.href} target={selected ? "_blank" : undefined} rel={selected ? "noopener noreferrer" : undefined}>{selected === 0 ? contact.label : contact.href.replace("https://", "")}<ArrowUpRight size={14}/></a></div>
+        <div className="contact-actions">
+          <a className="primary-button" href={contact.href} target={selected ? "_blank" : undefined} rel={selected ? "noopener noreferrer" : undefined}>{selected === 0 ? "Write an email" : `Open ${contact.name}`}<ArrowUpRight size={14}/></a>
+          <button className="quiet-button" onClick={copy}><Copy size={13}/>{selected === 0 ? "Copy email" : "Copy link"}</button>
+        </div>
+        <p className="copy-feedback" role="status">{feedback}</p>
+      </div>
+    </div>
+  </div>;
 }
 
 const COMMANDS = ["help", "whoami", "about", "projects", "contact", "skills", "resume", "github", "neofetch", "ls", "clear", "theme", "exit"];
@@ -139,11 +165,8 @@ export function TerminalApp({ open, close, preferences, setPreferences }: { open
     if (event.ctrlKey && event.key === "c") { event.preventDefault(); setInput(""); }
   };
   return <div className="terminal-app">
-    <div className="terminal-tabbar"><span><Terminal size={13}/> zeus — portfolio</span><span>local session</span></div>
     <div className="terminal-output app-scroll" onClick={e => { if (e.target === e.currentTarget) inputRef.current?.focus(); }}>
       <div className="terminal-welcome">
-        <pre aria-hidden="true">{ASCII}</pre><strong>Welcome to my little corner of the internet.</strong>
-        <p>Same portfolio. A different interface.</p>
         <p>Type <button onClick={() => run("help")}>help</button> to get started. <span className="subtle">Tab completes · ↑↓ history</span></p>
       </div>
       {entries.map((entry, i) => <div className="terminal-entry" key={i}>
@@ -158,7 +181,6 @@ export function TerminalApp({ open, close, preferences, setPreferences }: { open
       </form>
       <div ref={endRef}/>
     </div>
-    <StatusBar right="zsh-inspired · UTF-8">Interactive portfolio shell</StatusBar>
   </div>;
 }
 
@@ -167,7 +189,6 @@ export function SettingsApp({ preferences, setPreferences, resetPositions, stora
   const change = (patch: Partial<Preferences>) => { setPreferences({ ...preferences, ...patch }); setNotice("Preferences saved on this device."); };
   return <div className="settings-app">
     <div className="app-scroll settings-scroll">
-      <div className="settings-header"><span className="settings-avatar">z.</span><div><h2>Your workspace.</h2><p>A few things to make it feel like you.</p></div></div>
       <section className="settings-section">
         <h3>Appearance</h3>
         <div className="appearance-options">
@@ -188,18 +209,17 @@ export function SettingsApp({ preferences, setPreferences, resetPositions, stora
       </section>
       <section className="settings-section">
         <div className="setting-row">
-          <div><h3>Terminal palette</h3><p>A small change in character.</p></div>
+          <h3>Terminal palette</h3>
           <select aria-label="Terminal palette" value={preferences.scheme} onChange={e => change({ scheme: e.target.value as Preferences["scheme"] })}>
             <option value="blue">System blue</option><option value="amber">Amber</option><option value="mono">Monochrome</option>
           </select>
         </div>
         <label className="setting-row"><span><strong>Motion & animations</strong><small>Genie minimize, window transitions, and dock effects.</small></span><input type="checkbox" role="switch" checked={preferences.animations} onChange={e => change({ animations: e.target.checked })}/></label>
-        <label className="setting-row"><span><strong>Desktop shortcuts</strong><small>Keep your applications close by.</small></span><input type="checkbox" role="switch" checked={preferences.icons} onChange={e => change({ icons: e.target.checked })}/></label>
+        <label className="setting-row"><strong>Desktop shortcuts</strong><input type="checkbox" role="switch" checked={preferences.icons} onChange={e => change({ icons: e.target.checked })}/></label>
       </section>
       <div className="reset-settings"><button className="quiet-button" onClick={() => { setPreferences(DEFAULT_PREFERENCES); resetPositions(); setNotice("Default preferences and window positions restored."); }}>Reset all preferences</button><span>Only affects this browser.</span></div>
       <p className="settings-notice" role="status">{storageWarning || notice}</p>
       <a className="inline-link" href="/readme">Prefer a simple page? Read the portfolio <ArrowUpRight size={13}/></a>
     </div>
-    <StatusBar right="localStorage · on device">Personal preferences</StatusBar>
   </div>;
 }

@@ -88,8 +88,7 @@ export function DesktopWindow({ window: win, active, children, focus, update, cl
           <button className="traffic-minimize" onClick={() => dismiss(true)} aria-label={`Minimize ${APPS[win.id].name}`}><Minus size={9}/></button>
           <button className="traffic-maximize" onClick={toggleMax} aria-label={`${win.maximized ? "Restore" : "Maximize"} ${APPS[win.id].name}`}><Maximize2 size={8}/></button>
         </div>
-        <div className="window-title">{APPS[win.id].name}<span>.app</span></div>
-        <span className="titlebar-path">~ / {win.id}</span>
+        <div className="window-title">{APPS[win.id].name}</div>
       </header>
       <div className="window-content">{children}</div>
       {["n", "s", "e", "w", "ne", "nw", "se", "sw"].map(direction => <div key={direction} className={`resize-handle resize-${direction}`} aria-hidden="true" onPointerDown={e => begin(e, direction)} onPointerMove={move} onPointerUp={end} onPointerCancel={end}/>)}

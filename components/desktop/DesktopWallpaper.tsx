@@ -12,6 +12,5 @@ export const DesktopWallpaper = memo(function DesktopWallpaper() {
       <path d="M-300 1000C0 350 300 780 740 400S1400-100 1800 120V1200H-300Z" fill="url(#ribbon)"/>
       {CONTOURS.map(({ path, opacity }, index) => <path key={index} d={path} fill="none" stroke="currentColor" strokeOpacity={opacity} strokeWidth="1"/>)}
     </svg>
-    <span className="wallpaper-wordmark">zeus<span> / personal operating space</span></span>
   </div>;
 });

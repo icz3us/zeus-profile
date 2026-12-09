@@ -109,7 +109,6 @@ export function Desktop() {
         </div>)}
       </div>
       <div className="menu-right">
-        <span className="menu-availability"><i className="live-dot"/> Available for projects</span>
         <Wifi size={14} aria-hidden="true"/><BatteryFull className="battery-icon" size={19} aria-hidden="true"/>
         <button aria-label="Search applications" onClick={() => { setSpotlight(true); setSearch(""); }}><Search size={14}/></button>
         <button aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} appearance`} onClick={toggleTheme}>{theme === "dark" ? <Moon size={13}/> : <Sun size={14}/>}</button>
@@ -118,8 +117,7 @@ export function Desktop() {
     </header>
     {(menu || context) && <div className="menu-dismiss" onPointerDown={dismissMenus} aria-hidden="true"/>}
     <div className="desktop-area" onPointerDown={event => { if (event.target === event.currentTarget) dismissMenus(); }}>
-      <div className="mobile-welcome"><span className="mobile-brand">z.</span><h1>Make yourself at home.</h1><p>Zeus / web developer & designer</p><span className="mobile-availability"><i className="live-dot"/> Available for projects</span></div>
-      <nav className={`desktop-shortcuts${preferences.icons ? "" : " shortcuts-hidden"}`} aria-label="Applications">{APP_IDS.map(id => <button key={id} className="desktop-shortcut" onClick={() => launch(id)} title={`Open ${APPS[id].name}`}><AppIcon app={id}/><span>{APPS[id].name}<span className="app-extension">.app</span></span></button>)}</nav>
+      <nav className={`desktop-shortcuts${preferences.icons ? "" : " shortcuts-hidden"}`} aria-label="Applications">{APP_IDS.map(id => <button key={id} className="desktop-shortcut" onClick={() => launch(id)} title={`Open ${APPS[id].name}`}><AppIcon app={id}/><span>{APPS[id].name}</span></button>)}</nav>
       <div className="desktop-greeting"><span className="greeting-rule"/><p>A little less website.<br/>A little more workspace.</p><span>Welcome to my corner of the internet.</span></div>
     </div>
     <div className="windows-layer">
@@ -129,7 +127,7 @@ export function Desktop() {
         </DesktopWindow>
       </div>)}
     </div>
-    <div className="desktop-colophon"><span>ZEUS / PORTFOLIO — 2026</span><a href="/readme">README <ArrowUpRight size={10}/></a><span>PHILIPPINES · UTC+8</span></div>
+    <div className="desktop-colophon"><span>ZEUS / PORTFOLIO — 2026</span><a href="/readme">README <ArrowUpRight size={10}/></a></div>
     <nav className="dock" aria-label="Application dock">{APP_IDS.map((id, i) => <div className={`dock-item${i === 4 ? " dock-separated" : ""}`} key={id}><button onClick={() => clickDock(id)} aria-label={`${active === id ? "Minimize" : "Open"} ${APPS[id].name}`} aria-current={active === id ? "true" : undefined}><AppIcon app={id}/><span className="dock-tooltip">{APPS[id].name} <kbd>⌥{APPS[id].key}</kbd></span></button><i className={windows.some(item => item.id === id && item.open) ? "running" : ""}/></div>)}</nav>
     {context && <div className="shell-menu context-menu" style={{ left: context.x, top: context.y }}><strong>Zeus workspace</strong><button onClick={() => launch("profile")}>About this developer</button><button onClick={() => launch("projects")}>Explore projects</button><hr/><button onClick={() => { resetPositions(); setContext(null); }}>Arrange windows</button><button onClick={() => launch("settings")}>Change wallpaper…</button><button onClick={() => { toggleTheme(); setContext(null); }}>Switch appearance</button></div>}
     {spotlight && <div className="spotlight-backdrop" onPointerDown={event => { if (event.target === event.currentTarget) setSpotlight(false); }}><div className="spotlight" role="dialog" aria-modal="true" aria-label="Search applications" onKeyDown={event => { if (event.key === "ArrowDown") { event.preventDefault(); setSearchIndex(value => Math.min(value + 1, searchResults.length - 1)); } if (event.key === "ArrowUp") { event.preventDefault(); setSearchIndex(value => Math.max(0, value - 1)); } if (event.key === "Enter" && searchResults[searchIndex]) launch(searchResults[searchIndex]); if (event.key === "Tab") { event.preventDefault(); searchRef.current?.focus(); } }}><label><Search size={21}/><input ref={searchRef} value={search} onChange={e => { setSearch(e.target.value); setSearchIndex(0); }} placeholder="Where would you like to go?" aria-label="Search application names"/><button aria-label="Close search" onClick={() => setSpotlight(false)}><X size={16}/></button></label><div className="spotlight-results">{searchResults.map((id, i) => <button key={id} className={i === searchIndex ? "selected" : ""} onClick={() => launch(id)}><AppIcon app={id} small/><span><strong>{APPS[id].name}.app</strong><small>{APPS[id].subtitle}</small></span><kbd>↵</kbd></button>)}{searchResults.length === 0 && <p>No applications found. Try “profile” or “projects”.</p>}</div><footer><Command size={12}/> Your portfolio, one shortcut away.<span>esc to dismiss</span></footer></div></div>}
