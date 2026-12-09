@@ -1,0 +1,4 @@
+[
+  { "click": ".windows-layer .window-profile .traffic-minimize" },
+  { "wait": 900 }
+]

@@ -1,0 +1,103 @@
+{
+  "environment": "Edge headless, 1440×900, 4× CPU throttle, nine minimize samples",
+  "summary": {
+    "setupMs": 154,
+    "animationNodes": 1034,
+    "frameP95Ms": 38.8,
+    "framesOver34Ms": 2,
+    "longTaskMs": 542,
+    "totalMs": 1217
+  },
+  "results": [
+    {
+      "round": 0,
+      "app": "profile",
+      "setupMs": 157.8,
+      "animationNodes": 1034,
+      "frameP95Ms": 177.8,
+      "framesOver34Ms": 3,
+      "longTaskMs": 597,
+      "totalMs": 1323
+    },
+    {
+      "round": 0,
+      "app": "projects",
+      "setupMs": 154,
+      "animationNodes": 1420,
+      "frameP95Ms": 311.1,
+      "framesOver34Ms": 2,
+      "longTaskMs": 805,
+      "totalMs": 1217
+    },
+    {
+      "round": 0,
+      "app": "terminal",
+      "setupMs": 139.8,
+      "animationNodes": 533,
+      "frameP95Ms": 50,
+      "framesOver34Ms": 3,
+      "longTaskMs": 397,
+      "totalMs": 1091
+    },
+    {
+      "round": 1,
+      "app": "profile",
+      "setupMs": 152.9,
+      "animationNodes": 1034,
+      "frameP95Ms": 38.9,
+      "framesOver34Ms": 2,
+      "longTaskMs": 548,
+      "totalMs": 1261
+    },
+    {
+      "round": 1,
+      "app": "projects",
+      "setupMs": 158,
+      "animationNodes": 1420,
+      "frameP95Ms": 33.3,
+      "framesOver34Ms": 1,
+      "longTaskMs": 601,
+      "totalMs": 1318
+    },
+    {
+      "round": 1,
+      "app": "terminal",
+      "setupMs": 180.4,
+      "animationNodes": 533,
+      "frameP95Ms": 38.8,
+      "framesOver34Ms": 2,
+      "longTaskMs": 454,
+      "totalMs": 1149
+    },
+    {
+      "round": 2,
+      "app": "profile",
+      "setupMs": 156.8,
+      "animationNodes": 1034,
+      "frameP95Ms": 33.4,
+      "framesOver34Ms": 1,
+      "longTaskMs": 542,
+      "totalMs": 1249
+    },
+    {
+      "round": 2,
+      "app": "projects",
+      "setupMs": 144.5,
+      "animationNodes": 1420,
+      "frameP95Ms": 27.9,
+      "framesOver34Ms": 1,
+      "longTaskMs": 501,
+      "totalMs": 1213
+    },
+    {
+      "round": 2,
+      "app": "terminal",
+      "setupMs": 132.7,
+      "animationNodes": 533,
+      "frameP95Ms": 33.3,
+      "framesOver34Ms": 1,
+      "longTaskMs": 376,
+      "totalMs": 1069
+    }
+  ]
+}

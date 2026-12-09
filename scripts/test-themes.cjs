@@ -1,0 +1,53 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- standalone Node regression runner */
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+
+(async () => {
+  const browser = await chromium.launch({ channel: 'msedge', headless: true });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+  await context.addInitScript(() => {
+    if (!localStorage.getItem('zeus.desktop.preferences.v1')) localStorage.setItem('zeus.desktop.preferences.v1', JSON.stringify({ appearance: 'dark', scheme: 'sage', wallpaper: 'contour', animations: false, icons: true }));
+  });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  fs.mkdirSync('.impeccable/review/macos', { recursive: true });
+  await page.goto('http://localhost:3000');
+  await page.locator('.boot-screen').waitFor({ state: 'detached' });
+  assert.equal(await page.locator('.scheme-blue').count(), 1);
+  const getPortrait = () => page.locator('.profile-portrait').evaluate(element => ({ background: getComputedStyle(element).backgroundColor, text: getComputedStyle(element.querySelector('pre')).color }));
+  const darkPortrait = await getPortrait();
+  const darkAccent = await page.locator('.zeus-desktop').evaluate(element => getComputedStyle(element).getPropertyValue('--accent').trim());
+  assert.equal(darkAccent, '#80b8ff');
+  await page.screenshot({ path: '.impeccable/review/macos/dark.png' });
+  await page.getByRole('button', { name: 'Switch to light appearance', exact: true }).click();
+  assert.equal(await page.locator('.theme-light').count(), 1);
+  assert.deepEqual(await getPortrait(), darkPortrait);
+  assert.equal(darkPortrait.background, 'rgb(30, 30, 30)');
+  assert.equal(darkPortrait.text, 'rgb(209, 209, 214)');
+  await page.screenshot({ path: '.impeccable/review/macos/light.png' });
+  console.log('PASS Neutral macOS-style themes, legacy sage migration and identical dark portrait in both appearances');
+  await page.keyboard.press('Alt+5');
+  await page.getByRole('combobox', { name: 'Terminal palette' }).selectOption('amber');
+  const lightAccent = await page.locator('.zeus-desktop').evaluate(element => getComputedStyle(element).getPropertyValue('--accent').trim());
+  assert.match(lightAccent, /^#(?:0066cc|06c)$/i);
+  await page.keyboard.press('Alt+4');
+  assert.equal(await page.locator('.terminal-app').evaluate(element => getComputedStyle(element).getPropertyValue('--accent').trim()), '#805719');
+  await page.keyboard.press('Alt+w');
+  await page.keyboard.press('Alt+5');
+  await page.getByRole('combobox', { name: 'Terminal palette' }).selectOption('blue');
+  await page.keyboard.press('Alt+w');
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.deepEqual(await getPortrait(), darkPortrait);
+  await page.screenshot({ path: '.impeccable/review/macos/mobile-light.png' });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
+  console.log('PASS Terminal schemes are scoped to Terminal; mobile portrait stays dark without overflow');
+  await page.reload();
+  await page.locator('.boot-screen').waitFor({ state: 'detached' });
+  assert.equal(await page.locator('.theme-light.scheme-blue').count(), 1);
+  assert.deepEqual(await getPortrait(), darkPortrait);
+  console.log('PASS New appearance and palette persist after reload');
+  assert.deepEqual(errors, []);
+  await browser.close();
+})().catch(error => { console.error(error); process.exit(1); });

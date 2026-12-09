@@ -16,16 +16,17 @@ const syne = Michroma({
   variable: "--font-syne",
   subsets: ["latin"],
   weight: "400",
+  preload: false,
 });
 
 export const metadata: Metadata = {
   title: "Zeus | Web Developer & Designer",
   description:
-    "Meet Zeus, a web developer and designer in Manila. Explore scholarship and resort booking projects, skills, and contact details.",
+    "Meet Zeus, a web developer and designer in the Philippines. Explore scholarship and resort booking projects, skills, and contact details.",
   keywords: [
     "Zeus",
     "Portfolio",
-    "Editorial Brutalism",
+    "Interactive Desktop Portfolio",
     "ASCII Art",
     "Creative Developer",
     "Full-stack",
@@ -42,8 +43,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F1F0E8",
-  colorScheme: "light",
+  themeColor: [{ media: "(prefers-color-scheme: dark)", color: "#1c1c1e" }, { media: "(prefers-color-scheme: light)", color: "#d9dce2" }],
+  colorScheme: "dark light",
   width: "device-width",
   initialScale: 1,
 };

@@ -1,71 +1,17 @@
 "use client";
 
-import { AnimatedHeading, SectionLabel } from "./Editorial";
+import { AnimatedHeading } from "./Editorial";
 
-interface SkillCategory {
-  id: string;
-  num: string;
-  name: string;
-  summary: string;
-  items: { name: string }[];
-}
-
-const CATEGORIES: SkillCategory[] = [
-  {
-    id: "frontend",
-    num: "01",
-    name: "WEB DEVELOPMENT",
-    summary: "Websites that work across phones and desktops.",
-    items: [
-      { name: "React & Next.js" },
-      { name: "TypeScript" },
-      { name: "HTML & CSS" },
-    ],
-  },
-  {
-    id: "backend",
-    num: "02",
-    name: "APP FEATURES",
-    summary: "The tools behind bookings, forms, and online services.",
-    items: [
-      { name: "PHP & Laravel" },
-      { name: "Node.js" },
-      { name: "Payment integrations" },
-    ],
-  },
-  {
-    id: "database",
-    num: "03",
-    name: "DATA MANAGEMENT",
-    summary: "Organized records and controlled access to information.",
-    items: [
-      { name: "PostgreSQL" },
-      { name: "Supabase" },
-      { name: "MySQL & SQLite" },
-    ],
-  },
-  {
-    id: "systems",
-    num: "04",
-    name: "DESIGN & DELIVERY",
-    summary: "Clear layouts, accessible pages, and ready-to-use websites.",
-    items: [
-      { name: "Website design" },
-      { name: "Accessibility" },
-      { name: "Git & website hosting" },
-    ],
-  },
-];
+import { CATEGORIES } from "@/lib/portfolio";
 
 export function SkillsIndex() {
 
   return (
     <section id="skills" className="skills-section folio-section">
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionLabel number="02">EXPERTISE</SectionLabel>
         <AnimatedHeading>Skills &<span className="outline-type"> tools.</span></AnimatedHeading>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="skills-grid">
           {CATEGORIES.map((cat) => (
             <div
               key={cat.id}

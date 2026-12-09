@@ -1,0 +1,72 @@
+[
+  {
+    "appearance": "dark",
+    "key": "Alt+1",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          [
+            "figcaption > span"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "appearance": "dark",
+    "key": "Alt+2",
+    "violations": []
+  },
+  {
+    "appearance": "dark",
+    "key": "Alt+3",
+    "violations": []
+  },
+  {
+    "appearance": "dark",
+    "key": "Alt+4",
+    "violations": []
+  },
+  {
+    "appearance": "dark",
+    "key": "Alt+5",
+    "violations": []
+  },
+  {
+    "appearance": "light",
+    "key": "Alt+1",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "nodes": [
+          [
+            "figcaption > span"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "appearance": "light",
+    "key": "Alt+2",
+    "violations": []
+  },
+  {
+    "appearance": "light",
+    "key": "Alt+3",
+    "violations": []
+  },
+  {
+    "appearance": "light",
+    "key": "Alt+4",
+    "violations": []
+  },
+  {
+    "appearance": "light",
+    "key": "Alt+5",
+    "violations": []
+  }
+]

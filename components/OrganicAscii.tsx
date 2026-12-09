@@ -61,6 +61,6 @@ export function OrganicAscii() {
   return <div ref={ref} className="organic-art" onPointerMove={e => { const bounds = e.currentTarget.getBoundingClientRect(); pointer.current = (e.clientX - bounds.left) / bounds.width * 3; }}>
     <pre ref={pre} aria-hidden="true">{field(0, 0)}</pre>
     <span className="sr-only">An organic acid-green sculpture rendered entirely from ASCII characters.</span>
-    <div className="art-caption"><button type="button" aria-label={paused ? "Resume ASCII animation" : "Pause ASCII animation"} aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? "RESUME" : "PAUSE"} <span aria-hidden="true">{paused ? "+" : "Ⅱ"}</span></button></div>
+    <div className="art-caption"><button type="button" title={paused ? "Resume ASCII animation" : "Pause ASCII animation"} aria-pressed={paused} onClick={() => setPaused(!paused)}><span>{paused ? "RESUME" : "PAUSE"}</span> <span aria-hidden="true">{paused ? "+" : "Ⅱ"}</span></button></div>
   </div>;
 }

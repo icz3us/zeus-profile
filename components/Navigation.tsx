@@ -14,7 +14,7 @@ export function Navigation({ activeSection }: { activeSection: string }) {
   }, [open]);
   return <header className="folio-nav">
     <a className="wordmark" href="#hero" aria-label="Zeus, back to intro">zeus<span className="wordmark-star" aria-hidden="true">*</span></a>
-    <nav className="desktop-nav" aria-label="Main navigation">{sections.map(section => <a key={section.id} href={`#${section.id}`} aria-current={activeSection === section.id ? "location" : undefined}>{section.label}<span aria-hidden="true">↗</span></a>)}</nav>
+    <nav className="desktop-nav" aria-label="Main navigation">{sections.map(section => <a key={section.id} href={`#${section.id}`} aria-current={activeSection === section.id ? "location" : undefined}>{section.label}</a>)}</nav>
     <button ref={menuButton} className="menu-toggle" type="button" aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>{open ? "CLOSE −" : "MENU +"}</button>
     {open && <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">{sections.map((section, i) => <a key={section.id} href={`#${section.id}`} onClick={() => setOpen(false)}><span>0{i + 1}</span>{section.label}<span>↗</span></a>)}</nav>}
     <div id="scroll-progress-bar" />

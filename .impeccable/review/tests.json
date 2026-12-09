@@ -1,0 +1,21 @@
+{
+  "results": [
+    "Profile opens automatically and is bounded",
+    "Titlebar drag moves the window",
+    "Edge resize changes window geometry",
+    "Double-click maximize and restore",
+    "Drag-to-edge window snapping",
+    "Minimize and dock restore",
+    "All skills and full biography available",
+    "Project selection, complete details, grid, search and empty recovery",
+    "Contacts selection, original links and clipboard",
+    "Terminal commands, honest résumé response, themes, history and completion",
+    "Spotlight keyboard launcher and all settings",
+    "Preferences and window bounds persist across reload",
+    "Desktop context menu, help dialog and keyboard focus containment",
+    "Mobile launcher and full-screen applications without horizontal overflow",
+    "Server-rendered content index preserves all case studies and links",
+    "No browser JavaScript errors"
+  ],
+  "errors": []
+}
